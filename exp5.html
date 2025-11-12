@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>AI Data Visualization with Google Charts</title>
+    <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+    <script type="text/javascript">
+      // Load Google Charts
+      google.charts.load('current', {'packages':['corechart', 'bar', 'line']});
+      google.charts.setOnLoadCallback(drawCharts);
+
+      function drawCharts() {
+        // 1️⃣ LINE CHART — Model Accuracy over Epochs
+        var data1 = google.visualization.arrayToDataTable([
+          ['Epoch', 'Training Accuracy', 'Validation Accuracy'],
+          [1, 0.60, 0.58],
+          [2, 0.70, 0.68],
+          [3, 0.78, 0.74],
+          [4, 0.82, 0.79],
+          [5, 0.86, 0.82],
+          [6, 0.90, 0.85],
+          [7, 0.92, 0.86],
+          [8, 0.93, 0.86],
+          [9, 0.94, 0.85],
+          [10, 0.95, 0.84]
+        ]);
+        var options1 = {title: 'Model Accuracy over Epochs', curveType: 'function', legend: { position: 'bottom' }};
+        var chart1 = new google.visualization.LineChart(document.getElementById('line_chart'));
+        chart1.draw(data1, options1);
+
+        // 2️⃣ BAR CHART — Feature Importance
+        var data2 = google.visualization.arrayToDataTable([
+          ['Feature', 'Importance'],
+          ['Age', 0.25],
+          ['Salary', 0.35],
+          ['Experience', 0.20],
+          ['Education', 0.10],
+          ['Region', 0.10]
+        ]);
+        var options2 = {title: 'Feature Importance (AI Model)', bars: 'vertical', colors: ['#007bff']};
+        var chart2 = new google.charts.Bar(document.getElementById('bar_chart'));
+        chart2.draw(data2, google.charts.Bar.convertOptions(options2));
+
+        // 3️⃣ PIE CHART — Class Distribution
+        var data3 = google.visualization.arrayToDataTable([
+          ['Class', 'Samples'],
+          ['Class A', 400],
+          ['Class B', 300],
+          ['Class C', 200],
+          ['Class D', 100]
+        ]);
+        var options3 = {title: 'Class Distribution in Dataset', is3D: true};
+        var chart3 = new google.visualization.PieChart(document.getElementById('pie_chart'));
+        chart3.draw(data3, options3);
+
+        // 4️⃣ SCATTER CHART — Feature Relationship
+        var data4 = google.visualization.arrayToDataTable([
+          ['Feature X', 'Feature Y'],
+          [1, 2], [2, 3], [3, 4], [4, 4.5], [5, 5], [6, 6], [7, 6.5], [8, 7]
+        ]);
+        var options4 = {
+          title: 'Scatter Plot — Feature Correlation',
+          hAxis: {title: 'Feature X'},
+          vAxis: {title: 'Feature Y'},
+          legend: 'none'
+        };
+        var chart4 = new google.visualization.ScatterChart(document.getElementById('scatter_chart'));
+        chart4.draw(data4, options4);
+      }
+    </script>
+  </head>
+
+  <body style="font-family: Arial; margin: 20px;">
+    <h1>AI Data Visualization using Google Charts</h1>
+    <div id="line_chart" style="width: 700px; height: 400px;"></div>
+    <div id="bar_chart" style="width: 700px; height: 400px;"></div>
+    <div id="pie_chart" style="width: 700px; height: 400px;"></div>
+    <div id="scatter_chart" style="width: 700px; height: 400px;"></div>
+  </body>
+</html>

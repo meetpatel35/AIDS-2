@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>D3.js Simple Bar Chart</title>
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      background-color: #111827;
+      color: #fff;
+      text-align: center;
+      margin: 30px;
+    }
+    svg {
+      background-color: #1f2937;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.5);
+    }
+    .bar {
+      fill: #3b82f6;
+      transition: fill 0.3s;
+    }
+    .bar:hover {
+      fill: #f59e0b;
+    }
+    .axis text {
+      fill: white;
+    }
+    .title {
+      font-size: 24px;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <h2 class="title">Sales Performance (D3.js Bar Chart)</h2>
+
+  <svg width="600" height="400"></svg>
+
+  <script>
+    // Sample dataset
+    const data = [
+      {name: "Jan", value: 30},
+      {name: "Feb", value: 80},
+      {name: "Mar", value: 45},
+      {name: "Apr", value: 60},
+      {name: "May", value: 20},
+      {name: "Jun", value: 90},
+      {name: "Jul", value: 50}
+    ];
+
+    const svg = d3.select("svg");
+    const width = +svg.attr("width");
+    const height = +svg.attr("height");
+    const margin = {top: 30, right: 30, bottom: 50, left: 50};
+
+    const x = d3.scaleBand()
+      .domain(data.map(d => d.name))
+      .range([margin.left, width - margin.right])
+      .padding(0.3);
+
+    const y = d3.scaleLinear()
+      .domain([0, d3.max(data, d => d.value)])
+      .range([height - margin.bottom, margin.top]);
+
+    // Draw bars
+    svg.selectAll(".bar")
+      .data(data)
+      .enter()
+      .append("rect")
+      .attr("class", "bar")
+      .attr("x", d => x(d.name))
+      .attr("y", d => y(d.value))
+      .attr("height", d => y(0) - y(d.value))
+      .attr("width", x.bandwidth());
+
+    // Add axes
+    svg.append("g")
+      .attr("transform", `translate(0,${height - margin.bottom})`)
+      .call(d3.axisBottom(x));
+
+    svg.append("g")
+      .attr("transform", `translate(${margin.left},0)`)
+      .call(d3.axisLeft(y));
+
+    // Add labels
+    svg.selectAll(".label")
+      .data(data)
+      .enter()
+      .append("text")
+      .attr("class", "label")
+      .attr("x", d => x(d.name) + x.bandwidth() / 2)
+      .attr("y", d => y(d.value) - 5)
+      .attr("text-anchor", "middle")
+      .attr("fill", "white")
+      .text(d => d.value);
+  </script>
+
+</body>
+</html>
